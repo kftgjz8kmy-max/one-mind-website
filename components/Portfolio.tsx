@@ -3,6 +3,7 @@ import { MiniApp } from "./MiniApp";
 import { editorial } from "@/config/editorial";
 import { copy } from "@/config/landing";
 import { siteConfig } from "@/config/site";
+import { clips } from "./OneMindShowcase";
 import type { AppLocale } from "@/i18n/locales";
 
 export const chapters = ["store", "booking", "chat", "video"] as const;
@@ -52,9 +53,11 @@ function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
   );
   return (
     <div className="work-art art-film" aria-hidden="true">
-      <img className="film-wide parallax-art" src={media + "studio-motion.webp"} alt="" width={700} height={1244} loading="lazy" />
-      <img className="film-still parallax-art" src={media + "iphone-1.jpg"} alt="" loading="lazy" />
-      <img className="film-portrait" src={media + "production-street.jpg"} alt="" width={180} height={260} loading="lazy" />
+      <div className="film-mosaic">
+        {clips.map((clip, index) => <div key={clip.slug} className={`film-frame film-frame-${index}`}>
+          <img src={`${media}${clip.slug}.jpg`} alt="" loading="lazy" />
+        </div>)}
+      </div>
     </div>
   );
 }

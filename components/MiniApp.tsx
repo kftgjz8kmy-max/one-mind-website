@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { copy } from "@/config/landing";
+import { editorial } from "@/config/editorial";
 import type { AppLocale } from "@/i18n/locales";
 import { ChatScene, clips, StoreScene } from "./OneMindShowcase";
 import type { Chapter } from "./Portfolio";
@@ -42,7 +43,7 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
   const [confirmed, confirm] = useState(false);
   const [clipIndex, selectClip] = useState(4);
   const clip = clips[clipIndex];
-  const clipName = (item: typeof clip) => "nameKey" in item ? ui[item.nameKey] : item.name + " · " + item.part;
+  const clipName = (index: number) => editorial[locale].videoNames[index];
   const dateLabel = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"}).format(Date.UTC(2026,4,18+index));
   return <div className={`mini-app mini-${chapter}`}>
     {chapter === "store" && <StoreScene ui={ui} locale={locale} cue={1540} clock={clock} moving={false} onInteract={noop} keyboardRotation />}
@@ -56,8 +57,10 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
     </div>}
     {chapter === "chat" && <AgentDemo locale={locale} />}
     {chapter === "video" && <div className="mini-reel">
-      <video key={clip.slug} controls playsInline preload="metadata" aria-label={clipName(clip)} poster={media + clip.slug + ".jpg"} src={media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4")} />
-      <div className="mini-options">{clips.map((item,i) => <button key={item.slug} onClick={() => selectClip(i)} aria-pressed={i === clipIndex}>{clipName(item)}</button>)}</div>
+      <video key={clip.slug} controls playsInline preload="metadata" aria-label={clipName(clipIndex)} poster={media + clip.slug + ".jpg"} src={media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4")} />
+      <div className="reel-gallery">{clips.map((item,i) => <button key={item.slug} onClick={() => selectClip(i)} aria-pressed={i === clipIndex}>
+        <img src={media + item.slug + ".jpg"} alt="" loading="lazy" /><span>{clipName(i)}</span>
+      </button>)}</div>
     </div>}
   </div>;
 }
