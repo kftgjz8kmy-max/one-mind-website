@@ -11,6 +11,35 @@ export type Chapter = (typeof chapters)[number];
 
 const media = "/animations/one-mind/showcase/";
 
+function FilmPreview({ locale }: { locale: AppLocale }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && !motion.matches), { threshold: .2 });
+    if (stage.current) observer.observe(stage.current);
+    const update = () => { if (motion.matches || document.hidden) setVisible(false); else if (stage.current) { const r = stage.current.getBoundingClientRect(); setVisible(r.bottom > 0 && r.top < window.innerHeight); } };
+    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => { observer.disconnect(); motion.removeEventListener("change", update); document.removeEventListener("visibilitychange", update); };
+  }, []);
+  useEffect(() => {
+    if (!visible) return;
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % clips.length), 5500);
+    return () => window.clearInterval(timer);
+  }, [visible]);
+  const clip = clips[index];
+  return <div ref={stage} className="work-art art-film" aria-hidden="true">
+    <div className="film-stage">
+      {visible ? <video key={clip.slug} className="film-motion" src={media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4")} poster={media + clip.slug + ".jpg"} autoPlay muted loop playsInline preload="metadata" /> : <img className="film-motion" src={media + clip.slug + ".jpg"} alt="" />}
+      <div className="film-shade" />
+      <div className="film-caption"><span>{editorial[locale].videoNames[index]}</span><span>{String(index + 1).padStart(2, "0")} / 06</span></div>
+    </div>
+    <div className="film-strip">{clips.map((item, i) => <div key={item.slug} className="film-strip-frame" data-current={i === index}><img src={media + item.slug + ".jpg"} alt="" loading="lazy" /></div>)}</div>
+  </div>;
+}
+
 function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
   const ui = copy[locale];
   const text = editorial[locale];
@@ -52,15 +81,7 @@ function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
       </div>
     </div>
   );
-  return (
-    <div className="work-art art-film" aria-hidden="true">
-      <div className="film-mosaic">
-        {clips.map((clip, index) => <div key={clip.slug} className={`film-frame film-frame-${index}`}>
-          <img src={`${media}${clip.slug}.jpg`} alt="" loading="lazy" />
-        </div>)}
-      </div>
-    </div>
-  );
+  return <FilmPreview locale={locale} />;
 }
 
 export function Portfolio({ locale }: { locale: AppLocale }) {
