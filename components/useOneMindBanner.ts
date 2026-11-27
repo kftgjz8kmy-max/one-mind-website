@@ -43,7 +43,7 @@ export function useOneMindBanner() {
     if (mode === "sequence" || mode === "fullscreen" || timeline) section.dataset.bannerPreview = mode;
     if (mode === "compare") {
       section.dataset.bannerPreview = "compare";
-      frame.src = "/animations/one-mind/index.html?static=1";
+      frame.src = "/animations/one-mind/?static=1";
       let timer: number | undefined;
       const play = () => {
         window.clearTimeout(timer);

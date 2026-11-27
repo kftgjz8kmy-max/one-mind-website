@@ -841,7 +841,7 @@ function ClosingScene({ time, ui, contactUrl, chapterLogo }: {
         "--outro-lift": closingProgress(time, closingLiftStart, closingLiftEnd),
       } as CSSProperties}>
       <div ref={pose} className={styles.outroMark} aria-hidden="true" />
-      <iframe ref={logo} className={styles.outroLogo} src="/animations/one-mind/index.html?rebuild=1"
+      <iframe ref={logo} className={styles.outroLogo} src="/animations/one-mind/?rebuild=1"
         title="ONE MIND" aria-hidden="true" tabIndex={-1} sandbox="allow-scripts" onLoad={() => setLogoReady(true)} />
       <div className={styles.outroCopy}>
         <ClosingHeadline title={ui.closingTitle} emphasis={ui.closingEmphasis} className={styles.outroHeadline}

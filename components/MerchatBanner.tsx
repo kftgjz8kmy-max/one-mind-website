@@ -55,7 +55,7 @@ export function MerchatBanner({ locale }: { locale: AppLocale }) {
           <iframe
             key={introRun}
             className="one-mind-intro"
-            src="/animations/one-mind/index.html?banner=1"
+            src="/animations/one-mind/?banner=1"
             title="ONE MIND"
             sandbox="allow-scripts"
             loading="lazy"
