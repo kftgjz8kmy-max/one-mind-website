@@ -113,7 +113,9 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
         <p>{text.intro}</p>
         <nav className="service-index" aria-label={text.work}>
           {chapters.map((chapter, index) => (
-            <a key={chapter} href={`#servicio-${chapter}`}>{text.stories[index][0]} <span aria-hidden="true">↓</span></a>
+            <a key={chapter} href={`#servicio-${chapter}`}>{text.stories[index][0]}
+              <svg className="service-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4.5v14M7 13.5l5 5 5-5" /></svg>
+            </a>
           ))}
         </nav>
       </header>
@@ -137,7 +139,9 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
                   <div>
                     <strong>{chapter === "chat" ? text.agentExample : text.example}</strong>
                     <p>{example}</p>
-                    {chapter === "chat" && <a className="agent-product-link" href={siteConfig.productUrl}>{text.tryMerchat} <span aria-hidden="true">↗</span></a>}
+                    {chapter === "chat" && <a className="product-link" href={siteConfig.productUrl}>{text.productLink}
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+                    </a>}
                   </div>
                   <button type="button" aria-controls={`demo-${chapter}`} aria-expanded={active === chapter} onClick={() => setActive(active === chapter ? null : chapter)}>
                     {active === chapter ? text.closeDemo : action}

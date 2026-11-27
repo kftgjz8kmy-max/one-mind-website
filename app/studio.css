@@ -384,7 +384,9 @@ button { font: inherit; }
   font-weight: 660;
 }
 .service-index a:hover { color: #572bb5; }
-.service-index a span { color: #572bb5; }
+.service-index-arrow { width: 18px; height: 18px; flex: none; color: #7551ba; transition: transform 180ms ease, color 180ms ease; }
+.service-index a:hover .service-index-arrow, .service-index a:focus-visible .service-index-arrow { color: #492186; transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .service-index-arrow { transition: none; } }
 .work-story { min-width: 0; scroll-margin-top: 26px; }
 .story-copy { padding-bottom: 20px; }
 .story-copy h3 { margin: 0; font-size: clamp(1.7rem, 3.3vw, 3rem); }
@@ -403,8 +405,6 @@ button { font: inherit; }
 .case-caption > div { flex: 1 1 27ch; }
 .case-caption strong { font-size: .83rem; color: #572bb5; }
 .case-caption p { color: #4e4864; margin: 5px 0 0; line-height: 1.45; }
-.agent-product-link { display: inline-block; margin-top: 8px; color: #492186; font-weight: 680; text-decoration: underline; text-underline-offset: 3px; }
-.agent-product-link:hover { color: #7047c8; }
 .case-caption button {
   min-height: 44px;
   padding: 8px 15px;

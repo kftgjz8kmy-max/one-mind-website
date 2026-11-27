@@ -10,7 +10,6 @@ export const editorial = {
     intro: "One Mind es un estudio de diseño y desarrollo. Creamos webs, aplicaciones, agentes de IA y videos a medida para negocios y marcas.",
     example: "Ejemplo interactivo",
     agentExample: "Demostración",
-    tryMerchat: "Prueba merchat",
     closeDemo: "Cerrar demo",
     open: "Ver demo",
     chapters: "Capítulos",
@@ -33,7 +32,6 @@ export const editorial = {
     intro: "One Mind is a design and development studio. We make custom websites, apps, AI agents and videos for businesses and brands.",
     example: "Interactive example",
     agentExample: "Demonstration",
-    tryMerchat: "Try merchat",
     closeDemo: "Close demo",
     open: "Watch demo",
     chapters: "Chapters",
@@ -56,7 +54,6 @@ export const editorial = {
     intro: "A One Mind é um estúdio de design e desenvolvimento. Criamos sites, aplicativos, agentes de IA e vídeos sob medida para empresas e marcas.",
     example: "Exemplo interativo",
     agentExample: "Demonstração",
-    tryMerchat: "Experimente o merchat",
     closeDemo: "Fechar demonstração",
     open: "Ver demonstração",
     chapters: "Capítulos",
@@ -79,7 +76,6 @@ export const editorial = {
     intro: "One Mind 是一家设计与开发工作室，为企业和品牌定制网站、应用、AI 助手及视频。",
     example: "互动示例",
     agentExample: "演示",
-    tryMerchat: "体验 merchat",
     closeDemo: "关闭演示",
     open: "查看演示",
     chapters: "章节",
@@ -96,7 +92,7 @@ export const editorial = {
     ],
   },
 } satisfies Record<AppLocale, {
-  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; tryMerchat: string; closeDemo: string; open: string; chapters: string;
+  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; closeDemo: string; open: string; chapters: string;
   portfolio: string; play: string; music: string; contactHeading: string; product: string; productTitle: string; productDescription: string; productLink: string;
   stories: [Story, Story, Story, Story];
 }>;
