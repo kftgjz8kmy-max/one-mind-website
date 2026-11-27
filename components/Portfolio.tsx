@@ -13,6 +13,7 @@ const media = "/animations/one-mind/showcase/";
 
 function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
   const ui = copy[locale];
+  const text = editorial[locale];
   if (chapter === "store") return (
     <div className="work-art art-store" aria-hidden="true">
       <div className="art-orbit" />
@@ -41,13 +42,13 @@ function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
   if (chapter === "chat") return (
     <div className="work-art art-chat" aria-hidden="true">
       <div className="agent-sheet">
-        <strong>{ui.oneMindExcelFile}</strong>
+        <strong>{text.salesReportTitle}</strong>
         <div className="agent-sheet-grid" />
       </div>
       <div className="agent-thread parallax-art">
         <div className="agent-title"><img src={siteConfig.brand.icon} alt="" width={28} height={28} loading="lazy" /><b>merchat</b></div>
-        <p>{ui.oneMindExcelFile}</p>
-        <p>{ui.oneMindExcelReply}</p>
+        <p>{text.salesReportPrompt}</p>
+        <p>{text.salesReportReply}</p>
       </div>
     </div>
   );

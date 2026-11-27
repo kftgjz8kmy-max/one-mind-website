@@ -10,6 +10,9 @@ export const editorial = {
     intro: "One Mind es un estudio de diseño y desarrollo. Creamos webs, aplicaciones, agentes de IA y videos a medida para negocios y marcas.",
     example: "Ejemplo interactivo",
     agentExample: "Demostración",
+    salesReportTitle: "Reporte de ventas",
+    salesReportPrompt: "Dame un reporte de ventas de los últimos tres meses con los productos más vendidos y el ingreso neto.",
+    salesReportReply: "Aquí tienes el reporte con los productos más vendidos y el ingreso neto del periodo.",
     videoNames: ["Avatar digital mujer", "Avatar digital: presentación de producto", "Avatar digital hombre", "Escena cinematográfica: detrás de cámaras", "Escena urbana", "Acción y efectos visuales"],
     closeDemo: "Cerrar demo",
     open: "Ver demo",
@@ -33,6 +36,9 @@ export const editorial = {
     intro: "One Mind is a design and development studio. We make custom websites, apps, AI agents and videos for businesses and brands.",
     example: "Interactive example",
     agentExample: "Demonstration",
+    salesReportTitle: "Sales report",
+    salesReportPrompt: "Give me a sales report for the last three months, including the best-selling products and net income.",
+    salesReportReply: "Here is the report with the best-selling products and net income for the period.",
     videoNames: ["Female digital avatar", "Digital avatar: product presentation", "Male digital avatar", "Cinematic scene: behind the scenes", "Urban scene", "Action and visual effects"],
     closeDemo: "Close demo",
     open: "Watch demo",
@@ -56,6 +62,9 @@ export const editorial = {
     intro: "A One Mind é um estúdio de design e desenvolvimento. Criamos sites, aplicativos, agentes de IA e vídeos sob medida para empresas e marcas.",
     example: "Exemplo interativo",
     agentExample: "Demonstração",
+    salesReportTitle: "Relatório de vendas",
+    salesReportPrompt: "Mostre um relatório de vendas dos últimos três meses com os produtos mais vendidos e a receita líquida.",
+    salesReportReply: "Aqui está o relatório com os produtos mais vendidos e a receita líquida do período.",
     videoNames: ["Avatar digital feminino", "Avatar digital: apresentação de produto", "Avatar digital masculino", "Cena cinematográfica: bastidores", "Cena urbana", "Ação e efeitos visuais"],
     closeDemo: "Fechar demonstração",
     open: "Ver demonstração",
@@ -79,6 +88,9 @@ export const editorial = {
     intro: "One Mind 是一家设计与开发工作室，为企业和品牌定制网站、应用、AI 助手及视频。",
     example: "互动示例",
     agentExample: "演示",
+    salesReportTitle: "销售报告",
+    salesReportPrompt: "请提供最近三个月的销售报告，包括畅销商品和净收入。",
+    salesReportReply: "这是该时段的销售报告，包含畅销商品和净收入。",
     videoNames: ["女性数字人", "数字人产品介绍", "男性数字人", "电影场景：幕后", "城市场景", "动作与视觉特效"],
     closeDemo: "关闭演示",
     open: "查看演示",
@@ -96,7 +108,7 @@ export const editorial = {
     ],
   },
 } satisfies Record<AppLocale, {
-  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; videoNames: string[]; closeDemo: string; open: string; chapters: string;
+  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; salesReportTitle: string; salesReportPrompt: string; salesReportReply: string; videoNames: string[]; closeDemo: string; open: string; chapters: string;
   portfolio: string; play: string; music: string; contactHeading: string; product: string; productTitle: string; productDescription: string; productLink: string;
   stories: [Story, Story, Story, Story];
 }>;
