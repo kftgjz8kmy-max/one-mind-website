@@ -11,33 +11,71 @@ export type Chapter = (typeof chapters)[number];
 
 const media = "/animations/one-mind/showcase/";
 
+const filmShots = [
+  [{ clip: 4, focus: "56%" }],
+  [{ clip: 0, focus: "36%" }, { clip: 2, focus: "32%" }],
+  [{ clip: 3, focus: "43%" }, { clip: 1, focus: "43%" }],
+  [{ clip: 5, focus: "35%" }],
+] as const;
+
 function FilmPreview({ locale }: { locale: AppLocale }) {
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [allowsMotion, setAllowsMotion] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
+  const playing = visible && allowsMotion && !paused;
+  const ui = copy[locale];
+
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && !motion.matches), { threshold: .2 });
+    const updateMotion = () => setAllowsMotion(!motion.matches && !document.hidden);
+    updateMotion();
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateMotion);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .25), { threshold: .25 });
     if (stage.current) observer.observe(stage.current);
-    const update = () => { if (motion.matches || document.hidden) setVisible(false); else if (stage.current) { const r = stage.current.getBoundingClientRect(); setVisible(r.bottom > 0 && r.top < window.innerHeight); } };
-    motion.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
-    return () => { observer.disconnect(); motion.removeEventListener("change", update); document.removeEventListener("visibilitychange", update); };
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateMotion);
+    };
   }, []);
+
   useEffect(() => {
-    if (!visible) return;
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % clips.length), 5500);
+    if (!playing) return;
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % filmShots.length), 4000);
     return () => window.clearInterval(timer);
-  }, [visible]);
-  const clip = clips[index];
-  return <div ref={stage} className="work-art art-film" aria-hidden="true">
-    <div className="film-stage">
-      {visible ? <video key={clip.slug} className="film-motion" src={media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4")} poster={media + clip.slug + ".jpg"} autoPlay muted loop playsInline preload="metadata" /> : <img className="film-motion" src={media + clip.slug + ".jpg"} alt="" />}
-      <div className="film-shade" />
-      <div className="film-caption"><span>{editorial[locale].videoNames[index]}</span><span>{String(index + 1).padStart(2, "0")} / 06</span></div>
+  }, [playing]);
+
+  const shot = filmShots[index];
+  return (
+    <div ref={stage} className="art-film">
+      <div key={index} className="film-shot" data-split={shot.length === 2} data-playing={playing} aria-hidden="true">
+        {shot.map(({ clip: clipIndex, focus }) => {
+          const clip = clips[clipIndex];
+          const poster = media + clip.slug + ".jpg";
+          const src = media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4");
+          const style = { objectPosition: `center ${focus}` };
+          return (
+            <div key={clip.slug} className="film-panel">
+              {playing
+                ? <video className="film-motion" src={src} poster={poster} style={style} autoPlay muted playsInline preload="metadata" />
+                : <img className="film-motion" src={poster} style={style} alt="" />}
+            </div>
+          );
+        })}
+      </div>
+      {allowsMotion && (
+        <button type="button" className="film-toggle" onClick={() => setPaused(value => !value)}
+          aria-label={paused ? ui.oneMindResume : ui.oneMindPause}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {paused ? <path d="m9 5 11 7-11 7Z" /> : <path d="M9 5v14m6-14v14" />}
+          </svg>
+        </button>
+      )}
     </div>
-    <div className="film-strip">{clips.map((item, i) => <div key={item.slug} className="film-strip-frame" data-current={i === index}><img src={media + item.slug + ".jpg"} alt="" loading="lazy" /></div>)}</div>
-  </div>;
+  );
 }
 
 function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {

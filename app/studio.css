@@ -222,21 +222,6 @@ button { font: inherit; }
 .agent-thread p { margin: 6px 0 0 12%; padding: 9px 12px; border-radius: 11px 11px 2px 11px; background: #e9dfff; font-size: clamp(.68rem, 1.18vw, .9rem); line-height: 1.38; }
 .agent-thread p:last-child { margin: 7px 10% 0 0; border-radius: 11px 11px 11px 2px; background: #f0eef7; }
 
-.art-film { background: #201939; }
-.film-wide { position: absolute; width: 110%; height: 126%; inset: -13% auto auto -5%; object-fit: cover; }
-.art-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1b142323 50%, #1b142356); pointer-events: none; }
-.film-portrait {
-  position: absolute;
-  z-index: 1;
-  inset: 12% 12% auto auto;
-  width: 26%;
-  height: 74%;
-  object-fit: cover;
-  border: 3px solid #f8f2fe;
-  border-radius: 11px;
-  transform: rotate(8deg);
-  box-shadow: 6px 12px 28px #1a102e80;
-}
 .studio-invitation {
   display: flex;
   flex-wrap: wrap;
@@ -254,9 +239,9 @@ button { font: inherit; }
 .studio-invitation .studio-button:hover { background: #e5d2ff; }
 .studio-footer { min-height: 85px; }
 
-.parallax-art, .art-orbit, .film-portrait { translate: 0 var(--parallax-y, 0px); }
+.parallax-art, .art-orbit { translate: 0 var(--parallax-y, 0px); }
 @media (prefers-reduced-motion: reduce) {
-  .parallax-art, .art-orbit, .film-portrait { translate: none; }
+  .parallax-art, .art-orbit { translate: none; }
 }
 
 .product-feature {
@@ -342,19 +327,6 @@ button { font: inherit; }
 }
 
 
-.film-still {
-  position: absolute;
-  left: 6%;
-  bottom: 9%;
-  width: 45%;
-  height: 41%;
-  object-fit: cover;
-  border: 3px solid #f8f2fe;
-  transform: rotate(-5deg);
-  object-position: 50% 32%;
-  z-index: 1;
-}
-.film-wide { object-position: 50% 44%; }
 
 .shared-banner-slot {
   position: relative;
@@ -499,9 +471,6 @@ button { font: inherit; }
 .work-art .art-shoe { translate: calc(var(--depth) * 11%) calc(var(--depth) * 24px); scale: calc(1.04 + var(--depth) * .13); rotate: calc(var(--depth) * -12deg); }
 .work-art .calendar { translate: calc(var(--depth) * -7%) calc(var(--depth) * 46px); rotate: calc(var(--depth) * 9deg); }
 .work-art .agent-thread { translate: calc(var(--depth) * 11%) calc(var(--depth) * 42px); rotate: calc(var(--depth) * -8deg); }
-.work-art .film-wide { translate: 0 calc(var(--depth) * -35px); scale: calc(1.08 + var(--depth) * .08); }
-.work-art .film-still { translate: calc(var(--depth) * -23%) calc(var(--depth) * 55px); rotate: calc(var(--depth) * -9deg); }
-.work-art .film-portrait { translate: calc(var(--depth) * 16%) calc(var(--depth) * -52px); rotate: calc(var(--depth) * 8deg); }
 @media (prefers-reduced-motion: reduce) {
   .work-art { --depth: 0 !important; }
 }
@@ -546,18 +515,56 @@ button { font: inherit; }
   background: repeating-linear-gradient(0deg, transparent 0 19px, #947fa9 19px 20px), repeating-linear-gradient(90deg, transparent 0 32px, #947fa9 32px 33px);
 }
 .agent-thread { margin: 9% 0 0 13%; }
-.art-film::before { content: none; }
-.art-film { background: #15111e; padding: clamp(10px, 1.8vw, 18px); display: flex; align-items: stretch; gap: 9px; box-sizing: border-box; }
-.art-film::after { content: none; }
-.film-stage { position: relative; flex: 1; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border-radius: 11px; background: #272332; }
-.film-motion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.film-shade { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #100b1cc9); pointer-events: none; }
-.film-caption { position: absolute; inset: auto 18px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: end; color: white; font-size: clamp(.75rem, 1.4vw, 1rem); font-weight: 700; }
-.film-caption span:last-child { flex: none; color: #fff9; font-size: .72rem; font-variant-numeric: tabular-nums; }
-.film-strip { display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 5px; width: clamp(50px, 13%, 96px); height: 100%; min-height: 0; }
-.film-strip-frame { min-height: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; opacity: .55; }
-.film-strip-frame[data-current="true"] { border-color: #f5edff; opacity: 1; }
-.film-strip-frame img { width: 100%; height: 100%; object-fit: cover; }
+.art-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 225px;
+  overflow: hidden;
+  background: #181423;
+}
+.film-shot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+}
+.film-shot[data-split="true"] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3px;
+}
+.film-panel { position: relative; overflow: hidden; }
+.film-motion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-shot[data-playing="true"] { animation: film-cut 420ms ease-out both; }
+.film-shot[data-playing="true"] .film-motion { animation: film-push 4s ease-out both; }
+.film-shot[data-playing="true"] .film-panel:nth-child(2) .film-motion { animation-name: film-push-reverse; }
+
+@keyframes film-cut { from { opacity: .55; } to { opacity: 1; } }
+@keyframes film-push {
+  from { transform: translateX(-1.5%) scale(1.04); }
+  to { transform: translateX(1.5%) scale(1.12); }
+}
+@keyframes film-push-reverse {
+  from { transform: translateX(1.5%) scale(1.04); }
+  to { transform: translateX(-1.5%) scale(1.12); }
+}
+.film-toggle {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: white;
+  background: #15111ed9;
+  cursor: pointer;
+}
+.film-toggle svg { width: 19px; height: 19px; }
+.film-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .film-shot[data-playing="true"], .film-shot[data-playing="true"] .film-motion { animation: none; }
+}
 .mini-video { padding: clamp(12px, 2vw, 24px); }
 .mini-reel video { display: block; height: clamp(230px, 36vw, 420px); border-radius: 10px; object-fit: contain; }
 .reel-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
