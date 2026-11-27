@@ -7,12 +7,6 @@ import type { AppLocale } from "@/i18n/locales";
 import { ClosingHeadline, OneMindShowcase } from "./OneMindShowcase";
 import { useOneMindBanner } from "./useOneMindBanner";
 
-function mlAutomationHref(href: string, locale: AppLocale) {
-  const target = new URL(href);
-  target.searchParams.set("locale", locale);
-  return target.toString();
-}
-
 function Button({ children, outline = false, href, icon = false, animated = false, hoverEffect = false }: { children: React.ReactNode; outline?: boolean; href: string; icon?: boolean; animated?: boolean; hoverEffect?: boolean }) {
   return <a className={`button ${outline ? "button-outline" : ""} ${animated ? "button-animated" : ""} ${hoverEffect ? "button-hover-effect" : ""}`} href={href}>{animated ? <span className="button-animated-content">{children}{icon && <HeroIcon name="arrow" size={17} />}</span> : <>{children}{icon && <HeroIcon name="arrow" size={17} />}</>}</a>;
 }
@@ -50,7 +44,7 @@ export function MerchatBanner({ locale }: { locale: AppLocale }) {
           onOpen={openOneMindShowcase}
           ui={ui}
           locale={locale}
-          contactUrl={mlAutomationHref(siteConfig.contactUrl, locale)}
+          contactUrl={siteConfig.contactUrl}
         >
           <iframe
             key={introRun}
@@ -64,7 +58,7 @@ export function MerchatBanner({ locale }: { locale: AppLocale }) {
             <div className="one-mind-logo-slot" aria-hidden="true" />
             <ClosingHeadline title={ui.closingTitle} emphasis={ui.closingEmphasis} />
             <p>{ui.closingBody}</p>
-            <Button href={mlAutomationHref(siteConfig.contactUrl, locale)}>{ui.closingCta} <HeroIcon name="arrow" size={22} /></Button>
+            <Button href={siteConfig.contactUrl}>{ui.closingCta} <HeroIcon name="arrow" size={22} /></Button>
           </div>
         </OneMindShowcase>
       </section>

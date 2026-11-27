@@ -1,5 +1,5 @@
 export const siteConfig = {
-  contactUrl: "https://ml-automation-iota.vercel.app/contacto",
+  contactUrl: "https://t.me/onemind_ai",
   productUrl: "https://merchat-site.vercel.app/",
   brand: {
     icon: "/brand/merchat-chat-icon.png",

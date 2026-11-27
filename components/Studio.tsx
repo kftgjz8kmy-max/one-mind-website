@@ -12,9 +12,7 @@ import { SharedBanner } from "./SharedBanner";
 export function Studio({ locale }: { locale: AppLocale }) {
   const ui = copy[locale];
   const text = editorial[locale];
-  const contact = new URL(siteConfig.contactUrl);
-  contact.searchParams.set("locale", locale);
-  const contactUrl = contact.href;
+  const contactUrl = siteConfig.contactUrl;
   const bannerOrigin = process.env.NEXT_PUBLIC_ONE_MIND_BANNER_ORIGIN;
   return (
     <div className="studio">

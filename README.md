@@ -6,7 +6,7 @@ The One Mind studio website is available in Spanish (`/`), English (`/en/`), Por
 
 Run `npm ci` and `npm run dev`, then open [localhost:4173](http://127.0.0.1:4173/). Run `npm run build` to export the site to `out/`. Serve that directory over HTTP to preview the static build.
 
-The preview uses merchat’s existing contact form. Confirm One Mind’s standalone contact destination before launch and update `config/site.ts`.
+The contact buttons link to One Mind on Telegram. The destination is configured in `config/site.ts`.
 
 ## Banner compartido
 
