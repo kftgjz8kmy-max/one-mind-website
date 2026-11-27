@@ -403,6 +403,8 @@ button { font: inherit; }
 .case-caption > div { flex: 1 1 27ch; }
 .case-caption strong { font-size: .83rem; color: #572bb5; }
 .case-caption p { color: #4e4864; margin: 5px 0 0; line-height: 1.45; }
+.agent-product-link { display: inline-block; margin-top: 8px; color: #492186; font-weight: 680; text-decoration: underline; text-underline-offset: 3px; }
+.agent-product-link:hover { color: #7047c8; }
 .case-caption button {
   min-height: 44px;
   padding: 8px 15px;

@@ -137,6 +137,7 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
                   <div>
                     <strong>{chapter === "chat" ? text.agentExample : text.example}</strong>
                     <p>{example}</p>
+                    {chapter === "chat" && <a className="agent-product-link" href={siteConfig.productUrl}>{text.tryMerchat} <span aria-hidden="true">↗</span></a>}
                   </div>
                   <button type="button" aria-controls={`demo-${chapter}`} aria-expanded={active === chapter} onClick={() => setActive(active === chapter ? null : chapter)}>
                     {active === chapter ? text.closeDemo : action}
