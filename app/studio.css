@@ -335,7 +335,8 @@ button { font: inherit; }
 .mini-app { --demo-ink: #231839; --demo-accent: #5935bd; display: grid; align-content: center; min-height: clamp(235px, 24vw, 335px); padding: clamp(14px, 3vw, 32px); background: #d9c9ef; color: #231839; }
 .mini-app [data-moving="false"] { display: none; }
 .mini-booking { background: #c4dbf3; }
-.mini-chat { background: #37334e; }
+.mini-chat { background: #edf3ff; container-type: inline-size; }
+.agent-demo { width: min(100%, 640px); margin-inline: auto; }
 .mini-panel { background: #fff; border-radius: 16px; padding: clamp(15px, 3vw, 28px); }
 .mini-panel strong { font-size: 1.3rem; }
 .mini-panel p { margin: 12px 0 6px; }

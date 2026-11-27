@@ -1,12 +1,38 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { copy } from "@/config/landing";
 import type { AppLocale } from "@/i18n/locales";
-import { clips, StoreScene } from "./OneMindShowcase";
+import { ChatScene, clips, StoreScene } from "./OneMindShowcase";
 import type { Chapter } from "./Portfolio";
 
 const media = "/animations/one-mind/showcase/";
 const slots = ["09:00", "10:30", "14:00"];
 const noop = () => {};
+
+function AgentDemo({ locale }: { locale: AppLocale }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [cue, setCue] = useState(0);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) { setCue(14000); return; }
+    let frame = 0;
+    let last = 0;
+    let elapsed = 0;
+    let visible = false;
+    const tick = (now: number) => {
+      if (visible && !document.hidden) {
+        if (last) elapsed += now - last;
+        setCue(Math.min(elapsed, 14000));
+      }
+      last = now;
+      if (elapsed < 14000) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    if (root.current) observer.observe(root.current);
+    frame = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, []);
+  return <div ref={root} className="agent-demo"><ChatScene ui={copy[locale]} cue={cue} onBrowse={noop} /></div>;
+}
 
 export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
   const ui = copy[locale];
@@ -14,7 +40,6 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
   const [day, selectDay] = useState(0);
   const [time, selectTime] = useState("");
   const [confirmed, confirm] = useState(false);
-  const [scenario, selectScenario] = useState<"excel" | "promo" | null>(null);
   const [clipIndex, selectClip] = useState(4);
   const clip = clips[clipIndex];
   const clipName = (item: typeof clip) => "nameKey" in item ? ui[item.nameKey] : item.name + " · " + item.part;
@@ -29,11 +54,7 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
       <button className="mini-confirm" disabled={!time || confirmed} onClick={() => confirm(true)}>{ui.oneMindConfirm}</button>
       <output aria-live="polite">{confirmed && `${ui.oneMindConfirmed} · ${dateLabel(day)} · ${time}`}</output>
     </div>}
-    {chapter === "chat" && <div className="mini-panel">
-      <strong>merchat</strong><p>{ui.oneMindIllustrative}</p>
-      <div className="mini-options"><button aria-pressed={scenario === "excel"} onClick={() => selectScenario("excel")}>{ui.oneMindExcelFile}</button><button aria-pressed={scenario === "promo"} onClick={() => selectScenario("promo")}>{ui.oneMindPromotionPrompt}</button></div>
-      <output aria-live="polite">{scenario === "excel" ? ui.oneMindExcelReply : scenario === "promo" ? ui.oneMindPromotionReply : ""}</output>
-    </div>}
+    {chapter === "chat" && <AgentDemo locale={locale} />}
     {chapter === "video" && <div className="mini-reel">
       <video key={clip.slug} controls playsInline preload="metadata" aria-label={clipName(clip)} poster={media + clip.slug + ".jpg"} src={media + clip.slug + ("shortSource" in clip ? ".mp4" : "-10s.mp4")} />
       <div className="mini-options">{clips.map((item,i) => <button key={item.slug} onClick={() => selectClip(i)} aria-pressed={i === clipIndex}>{clipName(item)}</button>)}</div>

@@ -408,7 +408,7 @@ function revealChatText(text: string, progress: number) {
   return characters.slice(0, Math.floor(characters.length * Math.max(0, Math.min(1, progress)))).join("");
 }
 
-function ChatScene({ ui, cue, onBrowse }: { ui: LandingUi; cue: number; onBrowse: () => void }) {
+export function ChatScene({ ui, cue, onBrowse }: { ui: LandingUi; cue: number; onBrowse: () => void }) {
   const threadRef = useRef<HTMLDivElement>(null);
   const positioned = useRef(false);
   const secondTurn = cue >= chatTurn;

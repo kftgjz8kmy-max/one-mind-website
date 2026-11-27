@@ -135,7 +135,7 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
                 </div>
                 <figcaption className="case-caption">
                   <div>
-                    <strong>{text.example}</strong>
+                    <strong>{chapter === "chat" ? text.agentExample : text.example}</strong>
                     <p>{example}</p>
                   </div>
                   <button type="button" aria-controls={`demo-${chapter}`} aria-expanded={active === chapter} onClick={() => setActive(active === chapter ? null : chapter)}>
