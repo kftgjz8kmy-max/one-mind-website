@@ -6,7 +6,16 @@ import { ChatScene, clips, StoreScene } from "./OneMindShowcase";
 import type { Chapter } from "./Portfolio";
 
 const media = "/animations/one-mind/showcase/";
-const slots = ["09:00", "10:30", "14:00"];
+// Illustrative availability, indexed by weekday (Sunday through Saturday).
+const slotsByWeekday = [
+  ["10:00", "11:30"],
+  ["09:00", "10:30", "14:00", "16:00"],
+  ["09:30", "11:00", "15:30"],
+  ["08:30", "13:00", "14:30", "17:00"],
+  ["10:00", "12:00", "16:30"],
+  ["09:00", "11:30", "14:00", "15:30"],
+  ["09:30", "11:00", "12:30"],
+];
 const noop = () => {};
 
 function AgentDemo({ locale }: { locale: AppLocale }) {
@@ -50,6 +59,7 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
   const dateLabel = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"}).format(dateAt(index));
   const weekday = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", timeZone:"UTC"}).format(dateAt(index));
   const month = startDate === null ? "" : new Intl.DateTimeFormat(locale, {month:"long", year:"numeric", timeZone:"UTC"}).format(dateAt(day));
+  const slots = startDate === null ? [] : slotsByWeekday[new Date(dateAt(day)).getUTCDay()];
   return <div className={`mini-app mini-${chapter}`}>
     {chapter === "store" && <StoreScene ui={ui} locale={locale} cue={1540} clock={clock} moving={false} onInteract={noop} keyboardRotation />}
     {chapter === "booking" && <div className="booking-demo">
