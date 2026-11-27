@@ -10,6 +10,8 @@ export const editorial = {
     intro: "One Mind es un estudio de diseño y desarrollo. Creamos webs, aplicaciones, agentes de IA y videos a medida para negocios y marcas.",
     example: "Ejemplo interactivo",
     agentExample: "Demostración",
+    bookingChooseDay: "Elige un día",
+    bookingHint: "Selecciona una fecha y un horario para tu cita.",
     salesReportTitle: "Reporte de ventas",
     salesReportPrompt: "Dame un reporte de ventas de los últimos tres meses con los productos más vendidos y el ingreso neto.",
     salesReportReply: "Aquí tienes el reporte con los productos más vendidos y el ingreso neto del periodo.",
@@ -36,6 +38,8 @@ export const editorial = {
     intro: "One Mind is a design and development studio. We make custom websites, apps, AI agents and videos for businesses and brands.",
     example: "Interactive example",
     agentExample: "Demonstration",
+    bookingChooseDay: "Choose a day",
+    bookingHint: "Select a date and time for your appointment.",
     salesReportTitle: "Sales report",
     salesReportPrompt: "Give me a sales report for the last three months, including the best-selling products and net income.",
     salesReportReply: "Here is the report with the best-selling products and net income for the period.",
@@ -62,6 +66,8 @@ export const editorial = {
     intro: "A One Mind é um estúdio de design e desenvolvimento. Criamos sites, aplicativos, agentes de IA e vídeos sob medida para empresas e marcas.",
     example: "Exemplo interativo",
     agentExample: "Demonstração",
+    bookingChooseDay: "Escolha um dia",
+    bookingHint: "Selecione uma data e um horário para seu agendamento.",
     salesReportTitle: "Relatório de vendas",
     salesReportPrompt: "Mostre um relatório de vendas dos últimos três meses com os produtos mais vendidos e a receita líquida.",
     salesReportReply: "Aqui está o relatório com os produtos mais vendidos e a receita líquida do período.",
@@ -88,6 +94,8 @@ export const editorial = {
     intro: "One Mind 是一家设计与开发工作室，为企业和品牌定制网站、应用、AI 助手及视频。",
     example: "互动示例",
     agentExample: "演示",
+    bookingChooseDay: "选择日期",
+    bookingHint: "请选择预约日期和时间。",
     salesReportTitle: "销售报告",
     salesReportPrompt: "请提供最近三个月的销售报告，包括畅销商品和净收入。",
     salesReportReply: "这是该时段的销售报告，包含畅销商品和净收入。",
@@ -108,7 +116,7 @@ export const editorial = {
     ],
   },
 } satisfies Record<AppLocale, {
-  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; salesReportTitle: string; salesReportPrompt: string; salesReportReply: string; videoNames: string[]; closeDemo: string; open: string; chapters: string;
+  work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; bookingChooseDay: string; bookingHint: string; salesReportTitle: string; salesReportPrompt: string; salesReportReply: string; videoNames: string[]; closeDemo: string; open: string; chapters: string;
   portfolio: string; play: string; music: string; contactHeading: string; product: string; productTitle: string; productDescription: string; productLink: string;
   stories: [Story, Story, Story, Story];
 }>;

@@ -41,19 +41,25 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
   const [day, selectDay] = useState(0);
   const [time, selectTime] = useState("");
   const [confirmed, confirm] = useState(false);
+  const [startDate, setStartDate] = useState<number | null>(null);
+  useEffect(() => { const now = new Date(); setStartDate(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); }, []);
   const [clipIndex, selectClip] = useState(4);
   const clip = clips[clipIndex];
   const clipName = (index: number) => editorial[locale].videoNames[index];
-  const dateLabel = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"}).format(Date.UTC(2026,4,18+index));
+  const dateAt = (index: number) => (startDate ?? 0) + index * 86400000;
+  const dateLabel = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"}).format(dateAt(index));
+  const weekday = (index: number) => new Intl.DateTimeFormat(locale, {weekday:"short", timeZone:"UTC"}).format(dateAt(index));
+  const month = startDate === null ? "" : new Intl.DateTimeFormat(locale, {month:"long", year:"numeric", timeZone:"UTC"}).format(dateAt(day));
   return <div className={`mini-app mini-${chapter}`}>
     {chapter === "store" && <StoreScene ui={ui} locale={locale} cue={1540} clock={clock} moving={false} onInteract={noop} keyboardRotation />}
-    {chapter === "booking" && <div className="mini-panel">
-      <strong>{ui.oneMindBookingTitle}</strong>
-      <div className="mini-options">{Array.from({length:7}, (_, i) => <button key={i} aria-pressed={day === i} onClick={() => { selectDay(i); selectTime(""); confirm(false); }}>{dateLabel(i)}</button>)}</div>
-      <p>{ui.oneMindTimes}</p>
-      <div className="mini-options">{slots.map(slot => <button key={slot} aria-pressed={time === slot} onClick={() => { selectTime(slot); confirm(false); }}>{slot}</button>)}</div>
-      <button className="mini-confirm" disabled={!time || confirmed} onClick={() => confirm(true)}>{ui.oneMindConfirm}</button>
-      <output aria-live="polite">{confirmed && `${ui.oneMindConfirmed} · ${dateLabel(day)} · ${time}`}</output>
+    {chapter === "booking" && <div className="booking-demo">
+      <div className="booking-demo-head"><span className="booking-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/></svg></span><div><strong>{ui.oneMindBookingTitle}</strong><p>{editorial[locale].bookingHint}</p></div></div>
+      <div className="booking-section-head"><b>{editorial[locale].bookingChooseDay}</b><span>{month}</span></div>
+      <div className="booking-days">{startDate !== null && Array.from({length:7}, (_, i) => <button key={i} aria-label={dateLabel(i)} aria-pressed={day === i} onClick={() => { selectDay(i); selectTime(""); confirm(false); }}><span>{weekday(i)}</span><b>{new Date(dateAt(i)).getUTCDate()}</b></button>)}</div>
+      <div className="booking-section-head booking-time-label"><b>{ui.oneMindTimes}</b></div>
+      <div className="booking-times">{slots.map(slot => <button key={slot} aria-pressed={time === slot} onClick={() => { selectTime(slot); confirm(false); }}>{slot}</button>)}</div>
+      <button className="booking-confirm" disabled={!time || confirmed} onClick={() => confirm(true)}>{ui.oneMindConfirm}<span aria-hidden="true">→</span></button>
+      <output className="booking-result" aria-live="polite">{confirmed && `${ui.oneMindConfirmed} · ${dateLabel(day)} · ${time}`}</output>
     </div>}
     {chapter === "chat" && <AgentDemo locale={locale} />}
     {chapter === "video" && <div className="mini-reel">
