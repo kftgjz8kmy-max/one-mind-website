@@ -45,11 +45,12 @@ export function Studio({ locale }: { locale: AppLocale }) {
             </a>
           </div>
           <div className="product-art" aria-hidden="true">
-            <div className="product-art-panel product-parallax" />
-            <div className="product-art-icon product-parallax">
-              <img src={siteConfig.brand.icon} width={112} height={112} alt="" loading="lazy" />
+            <div className="product-art-lockup">
+              <div className="product-art-icon">
+                <img src={siteConfig.brand.icon} width={112} height={112} alt="" loading="lazy" />
+              </div>
+              <span className="product-wordmark">merchat</span>
             </div>
-            <span className="product-wordmark">merchat</span>
           </div>
         </section>
         <section className="studio-invitation" aria-labelledby="invitation-heading">
