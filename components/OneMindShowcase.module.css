@@ -1423,23 +1423,6 @@
   .demoPointer { display: none; }
 }
 
-.rotationStage[data-store-viewer="true"] {
-  background:
-    radial-gradient(ellipse 34% 8% at 50% 72%, #5b457533, transparent 100%),
-    linear-gradient(155deg, #f7f4fd, #e8e0f4);
-}
-
-.rotationStage[data-store-viewer="true"]::before {
-  content: "";
-  position: absolute;
-  inset: 76% 19% auto;
-  height: 13%;
-  border-radius: 50% / 34%;
-  background: linear-gradient(#f9f5ff 38%, #dcd0ec);
-  box-shadow: 0 10px 18px #51307626;
-  pointer-events: none;
-}
-
 .rotationStage[data-store-viewer="true"] canvas { position: relative; z-index: 1; }
 .rotationStage[data-store-viewer="true"] .rotationBadge { z-index: 2; opacity: 1; transform: none; }
 
