@@ -31,7 +31,7 @@ export function MerchatBanner({ locale }: { locale: AppLocale }) {
   }, [introToggle, restartIntro]);
   return (
     <div className="post-pricing-background">
-      <section id="ia-negocios" className="closing shell" ref={oneMindBannerRef} data-showcase-open={oneMindShowcaseOpen}>
+      <section id="ia-negocios" className="closing studio-shell" ref={oneMindBannerRef} data-showcase-open={oneMindShowcaseOpen}>
         <OneMindShowcase
           sectionRef={oneMindBannerRef}
           open={oneMindShowcaseOpen}
