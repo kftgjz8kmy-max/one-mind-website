@@ -102,19 +102,23 @@ const cues = [...demoCues.flatMap((beats, index) => [
   ...(index < 2 ? [sceneContentEnds[index]] : []),
 ]), ...closingGallerySlideCues, closingGallerySlideEnd, ...closingCues.map(at => closingStart + at)];
 const mediaPath = "/animations/one-mind/showcase/";
-let sneakerAssets: Promise<[typeof import("./oneMindSneaker"), ArrayBuffer]> | undefined;
+const sneakerAssets = new Map<string, Promise<[typeof import("./oneMindSneaker"), ArrayBuffer]>>();
 
-function preloadSneaker() {
-  return sneakerAssets ??= Promise.all([
+function preloadSneaker(file = "sport-sneaker.glb") {
+  const cached = sneakerAssets.get(file);
+  if (cached) return cached;
+  const pending = Promise.all([
     import("./oneMindSneaker"),
-    fetch(mediaPath + "sport-sneaker.glb").then(response => {
+    fetch(mediaPath + file).then(response => {
       if (!response.ok) throw new Error("Could not load sneaker model");
       return response.arrayBuffer();
     }),
   ]).catch(error => {
-    sneakerAssets = undefined;
+    sneakerAssets.delete(file);
     throw error;
   });
+  sneakerAssets.set(file, pending);
+  return pending;
 }
 
 const dates = Array.from({ length: 7 }, (_, index) => new Date(Date.UTC(2026, 4, 18 + index)));
@@ -203,6 +207,8 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
   };
   const product = selectedProduct ?? (cue >= storeSecondSelected ? 1 : 0);
   const second = product === 1;
+  const modelFile = keyboardRotation && !second ? "urban-sneaker.glb" : "sport-sneaker.glb";
+  const hasViewer = second || keyboardRotation;
   const expanded = manualExpansion ?? (selectedProduct === null && cue >= storeExpand && cue < storeCollapse);
   const productNames = [ui.oneMindStoreProduct, ui.oneMindSportSneaker];
   const photos = ["urban-sneaker-profile-cutout.webp", "sport-sneaker-reference.webp"];
@@ -213,7 +219,7 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
     const element = canvas.current;
     if (!element) return;
     let active = true;
-    void preloadSneaker().then(([{ loadSneaker }, data]) => {
+    void preloadSneaker(modelFile).then(([{ loadSneaker }, data]) => {
       if (active) return loadSneaker(element, data);
     }).then(viewer => {
       if (!viewer) return;
@@ -232,10 +238,10 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
       sneaker.current?.dispose();
       sneaker.current = null;
     };
-  }, []);
+  }, [modelFile]);
 
   useLayoutEffect(() => {
-    if (!second) return;
+    if (!hasViewer) return;
     let frame: number;
     let previous: SneakerOrientation | undefined;
     const paint = () => {
@@ -249,7 +255,7 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
     };
     paint();
     return () => cancelAnimationFrame(frame);
-  }, [clock, cue, moving, second, selectedView]);
+  }, [clock, cue, moving, hasViewer, selectedView]);
 
   useLayoutEffect(() => {
     const store = storeRef.current;
@@ -286,11 +292,11 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
       </header>
       <div className={styles.product}>
         <div ref={mediaTarget} className={styles.productMedia}>
-          <div className={styles.rotationStage} hidden={!second} data-expanded={expanded}>
-            <canvas ref={canvas} width={420} height={300} role="img"
-              aria-label={keyboardRotation ? ui.oneMindRotateProduct : productNames[1]}
+          <div className={styles.rotationStage} hidden={!hasViewer} data-expanded={expanded} data-store-viewer={keyboardRotation}>
+            <canvas key={modelFile} ref={canvas} width={keyboardRotation ? 840 : 420} height={keyboardRotation ? 600 : 300} role="img"
+              aria-label={keyboardRotation ? ui.oneMindRotateProduct : productNames[product]}
               aria-keyshortcuts={keyboardRotation ? "ArrowLeft ArrowRight ArrowUp ArrowDown" : undefined}
-              tabIndex={keyboardRotation && second ? 0 : undefined}
+              tabIndex={keyboardRotation ? 0 : undefined}
               onKeyDown={keyboardRotation ? event => {
                 const directions = {
                   ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15],
@@ -324,6 +330,7 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
               }}
               onLostPointerCapture={() => { drag.current = null; }}
             />
+            {keyboardRotation && <img className={styles.rotationFallback} src={mediaPath + photos[product]} alt="" width={420} height={300} />}
             <span className={styles.rotationBadge} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="12" cy="12" r="9" />
@@ -333,7 +340,7 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
               360°
             </span>
           </div>
-          {!second && (
+          {!hasViewer && (
             <img className={styles.storeProductPhoto}
               src={mediaPath + (selectedProduct === 0 || cue >= storeFirstSelected ? "urban-sneaker-angle-cutout.webp" : photos[0])}
               alt={productNames[0]} width={420} height={300} />
@@ -343,12 +350,12 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
           <div className={styles.storeProducts}>
             {([0, 1] as const).map(index => (
               <button type="button" key={index} ref={index === 0 ? firstTarget : secondTarget}
-                aria-label={productNames[index]} aria-pressed={product === index && (index === 1 || selectedProduct === 0 || cue >= storeFirstSelected)}
+                aria-label={productNames[index]} aria-pressed={product === index && (keyboardRotation || index === 1 || selectedProduct === 0 || cue >= storeFirstSelected)}
                 onClick={() => {
                   onInteract();
                   setSelectedProduct(index);
                   setManualExpansion(null);
-                  setSelectedView(index === 1 ? initialSneakerOrientation : null);
+                  setSelectedView(keyboardRotation || index === 1 ? initialSneakerOrientation : null);
                 }}>
                 <img src={mediaPath + photos[index]} width={40} height={30} alt="" />
               </button>

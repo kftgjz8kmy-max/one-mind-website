@@ -61,7 +61,7 @@ export function MiniApp({ chapter, locale }: { chapter: Chapter; locale: AppLoca
   const month = startDate === null ? "" : new Intl.DateTimeFormat(locale, {month:"long", year:"numeric", timeZone:"UTC"}).format(dateAt(day));
   const slots = startDate === null ? [] : slotsByWeekday[new Date(dateAt(day)).getUTCDay()];
   return <div className={`mini-app mini-${chapter}`}>
-    {chapter === "store" && <StoreScene ui={ui} locale={locale} cue={1540} clock={clock} moving={false} onInteract={noop} keyboardRotation />}
+    {chapter === "store" && <StoreScene ui={ui} locale={locale} cue={0} clock={clock} moving={false} onInteract={noop} keyboardRotation />}
     {chapter === "booking" && <div className="booking-demo">
       <div className="booking-demo-head"><span className="booking-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/></svg></span><div><strong>{ui.oneMindBookingTitle}</strong><p>{editorial[locale].bookingHint}</p></div></div>
       <div className="booking-section-head"><b>{editorial[locale].bookingChooseDay}</b><span>{month}</span></div>
