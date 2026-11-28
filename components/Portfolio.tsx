@@ -124,7 +124,6 @@ function Artwork({ chapter, locale }: { chapter: Chapter; locale: AppLocale }) {
 
 export function Portfolio({ locale }: { locale: AppLocale }) {
   const [active, setActive] = useState<Chapter | null>(null);
-  const storeToggle = useRef<HTMLButtonElement>(null);
   const portfolioRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!active) return;
@@ -197,10 +196,7 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
                   role={active === chapter ? "region" : undefined}
                   aria-label={active === chapter ? action : undefined}
                   tabIndex={active === chapter ? -1 : undefined}>
-                  {active === chapter ? <MiniApp chapter={chapter} locale={locale} onCloseStore={() => {
-                    setActive(null);
-                    storeToggle.current?.focus();
-                  }} /> : <Artwork chapter={chapter} locale={locale} />}
+                  {active === chapter ? <MiniApp chapter={chapter} locale={locale} /> : <Artwork chapter={chapter} locale={locale} />}
                 </div>
                 <figcaption className="case-caption">
                   <div>
@@ -210,7 +206,7 @@ export function Portfolio({ locale }: { locale: AppLocale }) {
                       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
                     </a>}
                   </div>
-                  <button ref={chapter === "store" ? storeToggle : undefined} type="button" aria-controls={`demo-${chapter}`} aria-expanded={active === chapter} onClick={() => setActive(active === chapter ? null : chapter)}>
+                  <button type="button" aria-controls={`demo-${chapter}`} aria-expanded={active === chapter} onClick={() => setActive(active === chapter ? null : chapter)}>
                     {active === chapter ? text.closeDemo : action}
                   </button>
                 </figcaption>

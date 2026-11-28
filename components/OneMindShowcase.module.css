@@ -1436,9 +1436,10 @@
 }
 canvas[data-model-ready="true"] + .rotationFallback { display: none; }
 
-.storeHeaderActions { display: flex; align-items: center; gap: 7px; }
-
 .storeClose {
+  position: absolute;
+  z-index: 3;
+  inset: 6px 6px auto auto;
   display: grid;
   place-items: center;
   width: 32px;
@@ -1446,10 +1447,10 @@ canvas[data-model-ready="true"] + .rotationFallback { display: none; }
   padding: 8px;
   border: 0;
   border-radius: 8px;
-  background: transparent;
+  background: #f4effb;
   color: #554769;
   cursor: pointer;
 }
 .storeClose svg { width: 16px; height: 16px; }
-.storeClose:hover { background: #f4effb; }
+.storeClose:hover { background: #e9dff8; }
 .storeClose:focus-visible { outline: 2px solid #5126ad; outline-offset: 1px; }

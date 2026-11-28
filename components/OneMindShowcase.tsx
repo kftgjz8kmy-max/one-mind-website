@@ -185,8 +185,8 @@ function PointerIcon() {
 type SneakerOrientation = { yaw: number; pitch: number };
 const initialSneakerOrientation = { yaw: 0, pitch: 0 };
 
-export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboardRotation = false, closeLabel, onClose }: {
-  ui: LandingUi; locale: string; cue: number; clock: RefObject<number>; moving: boolean; onInteract: () => void; keyboardRotation?: boolean; closeLabel?: string; onClose?: () => void;
+export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboardRotation = false }: {
+  ui: LandingUi; locale: string; cue: number; clock: RefObject<number>; moving: boolean; onInteract: () => void; keyboardRotation?: boolean;
 }) {
   const [selectedProduct, setSelectedProduct] = useState<0 | 1 | null>(null);
   const [manualExpansion, setManualExpansion] = useState<boolean | null>(null);
@@ -292,16 +292,7 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
       style={{ "--store-motion-duration": `${storeMotionDuration}ms` } as CSSProperties}>
       <header>
         <strong>{ui.oneMindStoreTitle}</strong>
-        {onClose ? (
-          <div className={styles.storeHeaderActions}>
-            {cartBadge}
-            <button className={styles.storeClose} type="button" aria-label={closeLabel} onClick={onClose}>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <path d="m5 5 10 10M15 5 5 15" />
-              </svg>
-            </button>
-          </div>
-        ) : cartBadge}
+        {cartBadge}
       </header>
       <div className={styles.product}>
         <div ref={mediaTarget} className={styles.productMedia}>
@@ -344,6 +335,16 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
               onLostPointerCapture={() => { drag.current = null; }}
             />
             {keyboardRotation && <img className={styles.rotationFallback} src={mediaPath + photos[product]} alt="" width={420} height={300} />}
+            {keyboardRotation && expanded && (
+              <button className={styles.storeClose} type="button" aria-label={ui.oneMindCloseViewer} onClick={() => {
+                setManualExpansion(false);
+                canvas.current?.focus({ preventScroll: true });
+              }}>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                  <path d="m5 5 10 10M15 5 5 15" />
+                </svg>
+              </button>
+            )}
             <span className={styles.rotationBadge} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="12" cy="12" r="9" />
