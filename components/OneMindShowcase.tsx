@@ -185,8 +185,8 @@ function PointerIcon() {
 type SneakerOrientation = { yaw: number; pitch: number };
 const initialSneakerOrientation = { yaw: 0, pitch: 0 };
 
-export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboardRotation = false }: {
-  ui: LandingUi; locale: string; cue: number; clock: RefObject<number>; moving: boolean; onInteract: () => void; keyboardRotation?: boolean;
+export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboardRotation = false, closeLabel, onClose }: {
+  ui: LandingUi; locale: string; cue: number; clock: RefObject<number>; moving: boolean; onInteract: () => void; keyboardRotation?: boolean; closeLabel?: string; onClose?: () => void;
 }) {
   const [selectedProduct, setSelectedProduct] = useState<0 | 1 | null>(null);
   const [manualExpansion, setManualExpansion] = useState<boolean | null>(null);
@@ -280,15 +280,28 @@ export function StoreScene({ ui, locale, cue, clock, moving, onInteract, keyboar
     return () => observer.disconnect();
   }, []);
 
+  const cartBadge = (
+    <span className={styles.cart} aria-label={ui.oneMindCart + ": " + Number(cartProduct !== null)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3" /></svg>
+      <b>{Number(cartProduct !== null)}</b>
+    </span>
+  );
+
   return (
     <div ref={storeRef} className={styles.store} data-store-added={added} data-store-product={product}
       style={{ "--store-motion-duration": `${storeMotionDuration}ms` } as CSSProperties}>
       <header>
         <strong>{ui.oneMindStoreTitle}</strong>
-        <span className={styles.cart} aria-label={ui.oneMindCart + ": " + Number(cartProduct !== null)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3" /></svg>
-          <b>{Number(cartProduct !== null)}</b>
-        </span>
+        {onClose ? (
+          <div className={styles.storeHeaderActions}>
+            {cartBadge}
+            <button className={styles.storeClose} type="button" aria-label={closeLabel} onClick={onClose}>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                <path d="m5 5 10 10M15 5 5 15" />
+              </svg>
+            </button>
+          </div>
+        ) : cartBadge}
       </header>
       <div className={styles.product}>
         <div ref={mediaTarget} className={styles.productMedia}>

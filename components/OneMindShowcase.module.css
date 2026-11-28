@@ -1435,3 +1435,21 @@
   pointer-events: none;
 }
 canvas[data-model-ready="true"] + .rotationFallback { display: none; }
+
+.storeHeaderActions { display: flex; align-items: center; gap: 7px; }
+
+.storeClose {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #554769;
+  cursor: pointer;
+}
+.storeClose svg { width: 16px; height: 16px; }
+.storeClose:hover { background: #f4effb; }
+.storeClose:focus-visible { outline: 2px solid #5126ad; outline-offset: 1px; }
