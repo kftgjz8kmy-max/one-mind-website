@@ -23,6 +23,7 @@ export const editorial = {
     play: "Reproducir presentación",
     music: "Activar música",
     contactHeading: "¿Qué tienes en mente?",
+    copyrightNotice: "Todos los derechos reservados.",
     product: "Un producto de One Mind", productTitle: "Tu tienda, con un asistente que entiende tu negocio.", productDescription: "merchat es un asistente de inteligencia artificial para vendedores de Mercado Libre. Te ayuda a gestionar publicaciones, precios, stock y ventas conversando con tus herramientas de IA.", productLink: "Conoce merchat",
     stories: [
       ["Diseño y desarrollo web", "Diseñamos webs para presentar tu marca, lanzar un producto o vender en línea. Podemos incorporar catálogos interactivos, configuradores y vistas en 3D.", "Una tienda de zapatillas donde puedes girar el producto y añadirlo al carrito.", "Explorar la tienda 3D"],
@@ -51,6 +52,7 @@ export const editorial = {
     play: "Play showcase",
     music: "Turn on music",
     contactHeading: "What do you have in mind?",
+    copyrightNotice: "All rights reserved.",
     product: "A One Mind product", productTitle: "Your store, with an assistant that understands your business.", productDescription: "merchat is an AI assistant for Mercado Libre sellers. It helps manage listings, prices, inventory, and sales through your AI tools.", productLink: "Discover merchat",
     stories: [
       ["Web design and development", "We design websites to introduce your brand, launch a product or sell online. We can build interactive catalogs, configurators and 3D product views.", "A sneaker store where you can rotate a product and add it to the cart.", "Explore the 3D store"],
@@ -79,6 +81,7 @@ export const editorial = {
     play: "Reproduzir apresentação",
     music: "Ativar música",
     contactHeading: "O que você tem em mente?",
+    copyrightNotice: "Todos os direitos reservados.",
     product: "Um produto da One Mind", productTitle: "Sua loja com um assistente que entende seu negócio.", productDescription: "merchat é um assistente de inteligência artificial para vendedores do Mercado Livre. Ajuda a gerenciar anúncios, preços, estoque e vendas por meio das suas ferramentas de IA.", productLink: "Conheça o merchat",
     stories: [
       ["Design e desenvolvimento web", "Criamos sites para apresentar sua marca, lançar um produto ou vender on-line. Podemos incluir catálogos interativos, configuradores e visualizações em 3D.", "Uma loja de tênis onde você pode girar o produto e adicioná-lo ao carrinho.", "Explorar a loja 3D"],
@@ -107,6 +110,7 @@ export const editorial = {
     play: "播放展示",
     music: "开启音乐",
     contactHeading: "你有什么想法？",
+    copyrightNotice: "保留所有权利。",
     product: "One Mind 旗下产品", productTitle: "了解你业务的店铺助手。", productDescription: "merchat 是为 Mercado Libre 卖家打造的 AI 助手，帮助你通过 AI 工具管理商品、价格、库存和销售。", productLink: "了解 merchat",
     stories: [
       ["网站设计与开发", "我们为品牌展示、新品发布和在线销售设计网站，可加入互动目录、配置工具和 3D 商品展示。", "试试在运动鞋商店旋转商品并将其加入购物车。", "体验 3D 商店"],
@@ -117,6 +121,6 @@ export const editorial = {
   },
 } satisfies Record<AppLocale, {
   work: string; services: string; heading: [string, string]; intro: string; example: string; agentExample: string; bookingChooseDay: string; bookingHint: string; salesReportTitle: string; salesReportPrompt: string; salesReportReply: string; videoNames: string[]; closeDemo: string; open: string; chapters: string;
-  portfolio: string; play: string; music: string; contactHeading: string; product: string; productTitle: string; productDescription: string; productLink: string;
+  portfolio: string; play: string; music: string; contactHeading: string; copyrightNotice: string; product: string; productTitle: string; productDescription: string; productLink: string;
   stories: [Story, Story, Story, Story];
 }>;

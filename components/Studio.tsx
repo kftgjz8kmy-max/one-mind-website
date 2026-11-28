@@ -58,7 +58,7 @@ export function Studio({ locale }: { locale: AppLocale }) {
         </div>
       </main>
       <footer className="studio-footer studio-shell">
-        <p>One Mind</p>
+        <p>© {new Date().getUTCFullYear()} One Mind. {text.copyrightNotice}</p>
       </footer>
     </div>
   );
